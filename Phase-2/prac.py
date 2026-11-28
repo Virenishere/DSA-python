@@ -50,4 +50,14 @@ for i in range(len(arr)):
       found = True
 if not found:
     print("no logic")
- 
+
+
+class Solution:
+    def minPathSum(self, grid: list[list[int]]) -> int:
+        for i in range(len(grid)):
+            print(grid[i])
+
+grid = [[1,3,1],[1,5,1],[4,2,1]]
+
+new_print = Solution()
+new_print.minPathSum(grid)
