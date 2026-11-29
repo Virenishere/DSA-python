@@ -63,7 +63,7 @@ grid = [[1,3,1],[1,5,1],[4,2,1]]
 # new_print.minPathSum(grid)
 
 
-nums = [1,1,0,1,1,1,0]
+# nums = [1,1,0,1,1,1,0]
 # arr_for_ones = []
 # temp = []
 # for i in nums:
@@ -121,15 +121,14 @@ class Solution:
 
 class Solution:
     def removeElement(self, nums: list[int], val: int) -> int:
-        new_list = []
+        k = 0
         for i in nums:
             if i != val:
-                new_list.append(i)
-            
-        return new_list
-
+                nums[k] = i
+                k+=1
+        return k
 new_print = Solution()
-nums = [0,1,2,2,3,0,4,2]
-val = 2
+nums = [3, 3, 1, 2, 3, 4]
+val = 3
 print(new_print.removeElement(nums,val))
 
