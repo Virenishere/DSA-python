@@ -127,8 +127,48 @@ class Solution:
                 nums[k] = i
                 k+=1
         return k
-new_print = Solution()
-nums = [3, 3, 1, 2, 3, 4]
-val = 3
-print(new_print.removeElement(nums,val))
+# new_print = Solution()
+# nums = [3, 3, 1, 2, 3, 4]
+# val = 3
+# print(new_print.removeElement(nums,val))
 
+
+arr = [17, 18, 5, 4, 6, 1]
+max_right = -1
+for i in range(len(arr)-1,-1,-1):
+    current = arr[i]
+    arr[i] = max_right
+
+    if current > max_right:
+        max_right = current
+# print(arr)        
+
+# Input: s = "abab"
+# Input: s = "aba"
+# Input: s = "abcabcabcabc"
+
+s = "abcabcabcabc"
+# meaning equal no of char
+# d = {}
+# count = 0
+# for i in s:
+#     if i in d:
+#         d[i] += 1
+#     else:
+#         d[i] = 1
+
+# if len(set(d.values())) == 1:
+#     print(True)
+# else:
+#     print(False)
+
+class Solution:
+    def repeatedSubstringPattern(self, s: str) -> bool:
+        n = len(s)
+
+        for i in range(1,n):
+            substring = s[:i]
+
+            if substring * (n // i) == s:
+                return True
+        return False
