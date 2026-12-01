@@ -172,3 +172,13 @@ class Solution:
             if substring * (n // i) == s:
                 return True
         return False
+
+
+text = "r"
+
+if len(text) == 1 : 
+    print("enter word not char")
+elif text == text[::-1]:
+    print("pallindrome")
+else:
+    print("not a pallindrome")
