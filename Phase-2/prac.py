@@ -234,39 +234,67 @@ def reverse_string(s):
 # print(is_valid("({[})"))
 
 
-class Stack:
-    def __init__(self):
-        self.stack = []
+# class Stack:
+#     def __init__(self):
+#         self.stack = []
     
-    def push(self,val):
-        self.stack.append(val)
+#     def push(self,val):
+#         self.stack.append(val)
     
-    def pop(self):
-        if not self.stack:
-            return "Stack is empty"   
-        return self.stack.pop()
+#     def pop(self):
+#         if not self.stack:
+#             return "Stack is empty"   
+#         return self.stack.pop()
     
-    def peek(self):
-        if not self.stack:
-            return "Stack is empy"
+#     def peek(self):
+#         if not self.stack:
+#             return "Stack is empy"
         
-        return self.stack[-1]
+#         return self.stack[-1]
     
-    def is_empty(self):
-        return len(self.stack) == 0
+#     def is_empty(self):
+#         return len(self.stack) == 0
 
-s = Stack()
+# s = Stack()
 
-s.push(10)
-s.push(20)
-s.push(30)
+# s.push(10)
+# s.push(20)
+# s.push(30)
 
-print(s.pop())
-print(s.peek())
-
-
+# print(s.pop())
+# print(s.peek())
 
 
+#singly linked list
 
+class Node:
+    def __init__(self,data):
+        self.data = data
+        self.next = None
 
+n1 = Node(10)
+n2 = Node(20)
+n3 = Node(30)
 
+n1.next = n2
+n2.next = n3
+
+def print_list(head):
+    current = head
+    
+    while current:
+        print(current.data)
+        current = current.next
+        
+# print_list(n1)
+
+def insert_beginning(head,val):
+    new_node = Node(val)
+    
+    new_node.next = head
+    
+    return new_node
+
+head = n1
+head = insert_beginning(head,5)
+print_list(head)
