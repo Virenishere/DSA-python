@@ -439,5 +439,48 @@ q.enqueue(10)
 q.enqueue(20)
 q.enqueue(30)
 
-print(q.dequeue())
-print(q.front())
+# print(q.dequeue())
+# print(q.front())
+
+
+class Solution:
+    def maximumSumOfHeights(self, heights: list[int]) -> int:
+        n = len(heights)
+        ans = 0
+        
+        for p in range(n):
+            total = heights[p]
+            
+            curr = heights[p]
+            for i in range(p-1,-1,-1):
+                curr = min(curr, heights[i])
+                total += curr
+            
+            curr = heights[p]
+            for i in range(p+1,n):
+                curr = min(curr,heights[i])
+                total += curr
+            
+            ans = max(ans, total)
+        
+        return ans
+
+
+class ListNode:
+    def __init__(self,val=0):
+        self.val = val
+        self.next = None
+
+def rev_list(head: ListNode) -> ListNode:
+    prev = None
+    curr = head
+    
+    while curr is not None:
+        next_node = curr.next
+        curr.next = prev
+        prev = curr
+        curr = next_node
+        
+    return prev     
+
+l = ListNode()
