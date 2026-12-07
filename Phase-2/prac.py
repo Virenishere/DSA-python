@@ -295,6 +295,149 @@ def insert_beginning(head,val):
     
     return new_node
 
-head = n1
-head = insert_beginning(head,5)
-print_list(head)
+# head = n1
+# head = insert_beginning(head,5)
+# print_list(head)
+
+def insert_end(head, val):
+    new_node = Node(val)
+    
+    if head is None:
+        return new_node
+    
+    current = head
+    
+    while current.next:
+        current = current.next
+    
+    current.next = new_node
+    return head
+
+# head = n1
+# head = insert_end(head,5)
+# print_list(head)
+
+
+def delete_node(head, val):
+    if head is None:
+        return None
+    
+    if head.data == val:
+        return head.next
+    
+    current = head
+    
+    while current.next:
+        
+        if current.next.data == val:
+            current.next = current.next.next
+            break
+        current = current.next
+    
+    return head
+    
+# head = n1
+# head = delete_node(head, 20)
+# print_list(head)
+
+# Doubly Linked-List Node
+class D_Node:
+    def __init__(self,data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+n1 = D_Node(10)
+n2 = D_Node(20)
+n3 = D_Node(30)
+
+n1.next = n2
+n2.prev = n1
+
+n2.next = n3
+n3.prev = n2
+
+# Traverse Forward
+def trav_forw_list():
+    current = n1
+    while current:
+        print(current.data)
+        current = current.next
+
+# trav_forw_list()
+
+# Traverse Backward
+def trav_backw_list():
+    current = n3
+    
+    while current:
+        print(current.data)
+        current = current.prev
+
+# trav_backw_list()
+
+
+#queue 
+queue = []
+queue.append(10)
+queue.append(20)
+queue.append(30)
+
+queue.pop(0) #takes O(n)
+# print(queue)
+
+
+from collections import deque
+
+queue = deque()
+
+
+# Enqueue
+queue.append(10)
+queue.append(20)
+queue.append(30)
+
+# print(queue)
+
+# # Dequeue
+# queue.popleft()
+
+# print(queue)
+
+# # Front 
+# print(queue[0])
+
+# # Rear 
+# print(queue[-1])
+
+
+class Queue:
+    def __init__(self):
+        self.queue = deque()
+        
+    def enqueue(self, value):
+        self.queue.append(value)
+    
+    def dequeue(self):
+        if not self.queue:
+            return "Queue is empty"
+        
+        return self.queue.popleft()
+    
+    def front(self):
+        if not self.queue:
+            return "Queue is empty"
+        
+        return self.queue[0]
+    
+    def is_empty(self):
+        return len(self.queue) == 0
+
+q = Queue()
+
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+
+print(q.dequeue())
+print(q.front())
