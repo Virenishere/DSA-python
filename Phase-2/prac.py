@@ -484,3 +484,67 @@ def rev_list(head: ListNode) -> ListNode:
     return prev     
 
 l = ListNode()
+
+
+# circular and clock-wise direction
+
+# queue = []
+# n=5
+# k=2
+
+
+# for i in range(1,n+1):
+#     queue.append(i)
+
+# while len(queue) > 1:
+#     for i in range(k-1):
+#         queue.append(queue.pop(0))
+    
+#     queue.pop(0)
+
+# print(queue[0])
+
+
+# Problem: Given a queue, move its first element to the end.
+def rotation_queue_first(n):
+    queue = []
+    for i in range(1,n+1):
+        queue.append(i)
+    
+    first = queue.pop(0)
+    queue.append(first)
+    
+    return queue
+
+# print(rotation_queue_first(5))
+    
+# Problem: Rotate the array to the right by k positions.
+def rotation_queue_right_k(n,k):
+    queue = []
+    
+    for i in range(1,n+1):
+        queue.append(i)
+    
+    for i in range(k):
+        last = queue.pop()
+        print(last)
+        queue.insert(0,last)
+    
+    return queue
+
+# print(rotation_queue_right_k(5,2))
+
+from collections import deque
+
+def rotation_josephus_game(n,k):
+    queue = deque(range(1,n+1))
+    
+
+    while len(queue) >1:
+        for i in range(k-1):
+            queue.append(queue.popleft())
+        
+        queue.popleft()
+    
+    return queue[0] 
+print(rotation_josephus_game(6,3))
