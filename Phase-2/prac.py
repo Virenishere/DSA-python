@@ -547,4 +547,22 @@ def rotation_josephus_game(n,k):
         queue.popleft()
     
     return queue[0] 
-print(rotation_josephus_game(6,3))
+# print(rotation_josephus_game(6,3))
+
+class Solution:
+    def firstUniqChar(self, s: str) -> int:
+        arr = {}
+
+        for i in range(len(s)):
+            if s[i] in arr:
+                arr[s[i]] +=1
+            else:
+                arr[s[i]] =1
+
+        for i in range(len(s)):
+            if arr[s[i]] == 1:
+                return i
+                break
+        return -1
+        
+    
