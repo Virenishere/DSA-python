@@ -566,3 +566,19 @@ class Solution:
         return -1
         
     
+def summRanges(nums):
+    res = []
+    start = 0
+    
+    for i in range(len(nums)):
+        if i == len(nums) -1 or nums[i] + 1 != nums[i+1]:
+            if start == i:
+                res.append(str(nums[start]))
+            else:
+                res.append(f"{nums[start]}->{nums[i]}")
+            start = i + 1
+    return res
+
+nums = [0, 1, 2, 4, 5, 7]
+
+print(summRanges(nums))
