@@ -581,4 +581,15 @@ def summRanges(nums):
 
 nums = [0, 1, 2, 4, 5, 7]
 
-print(summRanges(nums))
+# print(summRanges(nums))
+
+
+def countVowels(str):
+    count = 0
+    for char in str:
+        if char in "aeiouAEIOU":
+            count += 1 
+    return count
+
+str = "javascript"
+print(countVowels(str))
