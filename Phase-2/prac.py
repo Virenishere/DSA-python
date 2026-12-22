@@ -605,59 +605,59 @@ def largestElement(nums):
 # nums = [10, 25, 5, 40, 15]
 # print(largestElement(nums))
 
-def smallestElement(nums):
-    smallest = nums[0]
-    for num in nums:
-        if smallest > num:
-            smallest = num
+# def smallestElement(nums):
+#     smallest = nums[0]
+#     for num in nums:
+#         if smallest > num:
+#             smallest = num
         
-    return smallest
+#     return smallest
 # nums = [8, 3, 12, 1, 9]
 # print(smallestElement(nums))
 
-def revArray(nums):
-    left = 0
-    right = len(nums) - 1
+# def revArray(nums):
+#     left = 0
+#     right = len(nums) - 1
     
-    while(left<right):
-        nums[left],nums[right] = nums[right],nums[left]
-        left += 1
-        right -=1
+#     while(left<right):
+#         nums[left],nums[right] = nums[right],nums[left]
+#         left += 1
+#         right -=1
         
-    return nums
+#     return nums
     
 # nums = [1,2,3,4,5]
 # print(revArray(nums))
 
 
-def checkPallindrome(s):
-    left = 0
-    right = len(s) - 1
-    is_pallindrome = True
-    while left < right:
-        if s[left] != s[right]:
-            is_pallindrome = False
-        left += 1
-        right -= 1
+# def checkPallindrome(s):
+#     left = 0
+#     right = len(s) - 1
+#     is_pallindrome = True
+#     while left < right:
+#         if s[left] != s[right]:
+#             is_pallindrome = False
+#         left += 1
+#         right -= 1
     
-    return is_pallindrome
+#     return is_pallindrome
             
 # s = "madam"
 # print(checkPallindrome(s))
 
-def pair_sum(nums,target):
-    left = 0
-    right = len(nums) - 1
+# def pair_sum(nums,target):
+#     left = 0
+#     right = len(nums) - 1
     
-    while(left<right):
-        total = nums[left] + nums[right]
-        if total == target:
-            return [nums[left], nums[right]]
-            break
-        elif total < target:
-            left += 1
-        else:
-            right -= 1
+#     while(left<right):
+#         total = nums[left] + nums[right]
+#         if total == target:
+#             return [nums[left], nums[right]]
+#             break
+#         elif total < target:
+#             left += 1
+#         else:
+#             right -= 1
         
 
 # nums = [1, 2, 4, 6, 8, 9]
@@ -665,17 +665,27 @@ def pair_sum(nums,target):
 # print(pair_sum(nums,target))
 
 
-def move_zeros_end(nums):
-    left = 0
-    for right in range(len(nums)):
-        if nums[right] != 0:
-            nums[left],nums[right] = nums[right],nums[left]
-            left += 1
-    return nums
+# def move_zeros_end(nums):
+#     left = 0
+#     for right in range(len(nums)):
+#         if nums[right] != 0:
+#             nums[left],nums[right] = nums[right],nums[left]
+#             left += 1
+#     return nums
             
-nums = [0, 1, 0, 3, 12]
-print(move_zeros_end(nums))
+# nums = [0, 1, 0, 3, 12]
+# print(move_zeros_end(nums))
 
-
+org_str = "babad"
+longest = ""
+for i in range(len(org_str)):
+    for j in range(i+1, len(org_str)+1):
+        sub = org_str[i:j]
+        if sub == sub[::-1]:
+            # print("pallindrome")
+            if len(sub) > len(longest):
+                longest = sub
+        
+print(longest)
 
 
