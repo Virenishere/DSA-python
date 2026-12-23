@@ -676,16 +676,54 @@ def largestElement(nums):
 # nums = [0, 1, 0, 3, 12]
 # print(move_zeros_end(nums))
 
-org_str = "babad"
-longest = ""
-for i in range(len(org_str)):
-    for j in range(i+1, len(org_str)+1):
-        sub = org_str[i:j]
-        if sub == sub[::-1]:
-            # print("pallindrome")
-            if len(sub) > len(longest):
-                longest = sub
+# org_str = "babad"
+# longest = ""
+# for i in range(len(org_str)):
+#     for j in range(i+1, len(org_str)+1):
+#         sub = org_str[i:j]
+#         if sub == sub[::-1]:
+#             # print("pallindrome")
+#             if len(sub) > len(longest):
+#                 longest = sub
         
-print(longest)
+# print(longest)
+
+
+class Solution:
+    def diffWaysToCompute(self, expression: str) -> list[int]:
+
+        operator = "*/-+"
+
+        def calculate(x):
+            if x.isdigit():
+                return [int(x)]
+
+            results = []
+
+            for i, char in enumerate(x):
+                if char in operator:
+                    left = x[:i]
+                    op = char
+                    right = x[i+1:]
+
+                    left_results = calculate(left)
+                    right_results = calculate(right)
+
+                    for l in left_results:
+                        for r in right_results:
+
+                            if op == "+":
+                                results.append(l + r)
+
+                            elif op == "-":
+                                results.append(l - r)
+
+                            elif op == "*":
+                                results.append(l * r)
+
+                            elif op == "/":
+                                results.append(int(l / r))
+
+            return results
 
 
