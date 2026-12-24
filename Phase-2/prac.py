@@ -689,41 +689,76 @@ def largestElement(nums):
 # print(longest)
 
 
-class Solution:
-    def diffWaysToCompute(self, expression: str) -> list[int]:
+# class Solution:
+#     def diffWaysToCompute(self, expression: str) -> list[int]:
 
-        operator = "*/-+"
+#         operator = "*/-+"
 
-        def calculate(x):
-            if x.isdigit():
-                return [int(x)]
+#         def calculate(x):
+#             if x.isdigit():
+#                 return [int(x)]
 
-            results = []
+#             results = []
 
-            for i, char in enumerate(x):
-                if char in operator:
-                    left = x[:i]
-                    op = char
-                    right = x[i+1:]
+#             for i, char in enumerate(x):
+#                 if char in operator:
+#                     left = x[:i]
+#                     op = char
+#                     right = x[i+1:]
 
-                    left_results = calculate(left)
-                    right_results = calculate(right)
+#                     left_results = calculate(left)
+#                     right_results = calculate(right)
 
-                    for l in left_results:
-                        for r in right_results:
+#                     for l in left_results:
+#                         for r in right_results:
 
-                            if op == "+":
-                                results.append(l + r)
+#                             if op == "+":
+#                                 results.append(l + r)
 
-                            elif op == "-":
-                                results.append(l - r)
+#                             elif op == "-":
+#                                 results.append(l - r)
 
-                            elif op == "*":
-                                results.append(l * r)
+#                             elif op == "*":
+#                                 results.append(l * r)
 
-                            elif op == "/":
-                                results.append(int(l / r))
+#                             elif op == "/":
+#                                 results.append(int(l / r))
 
-            return results
+#             return results
 
 
+
+
+
+# #initial
+# for i in range(n):
+#     bulbs.append(toggle)
+# print("initial :",bulbs)
+
+# #round-1
+# for i in range(n):
+#     bulbs[i] = not bulbs[i]
+# print("round-1 :",bulbs)
+
+# #round-2
+# for i in range(1,n,2):
+#     bulbs[i] = not bulbs[i]
+# print("round-2 :",bulbs)
+
+# #round-3
+# for i in range(2,n,3):
+#     bulbs[i] = not bulbs[i]
+# print("round-3 :",bulbs)
+
+bulbs = []
+toggle = False
+n = 5
+
+for i in range(n):
+    bulbs.append(toggle)
+
+for round_num in range(1,n+1):
+    for bulb in range(round_num,n+1,round_num):
+        bulbs[bulb-1] = not bulbs[bulb-1]
+print(bulbs)
+print(sum(bulbs))
