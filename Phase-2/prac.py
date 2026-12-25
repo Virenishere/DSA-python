@@ -750,15 +750,25 @@ def largestElement(nums):
 #     bulbs[i] = not bulbs[i]
 # print("round-3 :",bulbs)
 
-bulbs = []
-toggle = False
-n = 5
+# bulbs = []
+# toggle = False
+# n = 5
 
-for i in range(n):
-    bulbs.append(toggle)
+# for i in range(n):
+#     bulbs.append(toggle)
 
-for round_num in range(1,n+1):
-    for bulb in range(round_num,n+1,round_num):
-        bulbs[bulb-1] = not bulbs[bulb-1]
-print(bulbs)
-print(sum(bulbs))
+# for round_num in range(1,n+1):
+#     for bulb in range(round_num,n+1,round_num):
+#         bulbs[bulb-1] = not bulbs[bulb-1]
+# print(bulbs)
+# print(sum(bulbs))
+
+
+s = "iloveleetcode"
+words = ["i","love","leetcode","apples"]
+res = ""
+for i in words:
+    res = res + i
+    rev = "".join(res)
+
+print(rev==s)
