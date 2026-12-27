@@ -764,11 +764,25 @@ def largestElement(nums):
 # print(sum(bulbs))
 
 
-s = "iloveleetcode"
-words = ["i","love","leetcode","apples"]
-res = ""
-for i in words:
-    res = res + i
-    rev = "".join(res)
+# s = "iloveleetcode"
+# words = ["i","love","leetcode","apples"]
+# res = ""
+# for i in words:
+#     res = res + i
+#     rev = "".join(res)
 
-print(rev==s)
+# print(rev==s)
+
+bulbs = [10,30,20,10]
+freq = {}
+output = []
+# count = 0
+for i in range(len(bulbs)):
+    if bulbs[i] not in freq:
+        freq[bulbs[i]] = 1
+    else:
+        freq[bulbs[i]] += 1
+
+for bulb in freq:
+    if freq[bulb]%2 == 1:
+        output.append(bulb)
