@@ -773,16 +773,44 @@ def largestElement(nums):
 
 # print(rev==s)
 
-bulbs = [10,30,20,10]
-freq = {}
-output = []
-# count = 0
-for i in range(len(bulbs)):
-    if bulbs[i] not in freq:
-        freq[bulbs[i]] = 1
-    else:
-        freq[bulbs[i]] += 1
+# bulbs = [10,30,20,10]
+# freq = {}
+# output = []
+# # count = 0
+# for i in range(len(bulbs)):
+#     if bulbs[i] not in freq:
+#         freq[bulbs[i]] = 1
+#     else:
+#         freq[bulbs[i]] += 1
 
-for bulb in freq:
-    if freq[bulb]%2 == 1:
-        output.append(bulb)
+# for bulb in freq:
+#     if freq[bulb]%2 == 1:
+#         output.append(bulb)
+
+
+# Example 1:
+
+# Input: nums = [3,2,3]
+# Output: 3
+# Example 2:
+
+# Input: nums = [2,2,1,1,1,2,2]
+# Output: 2
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        candidate = None
+        count = 0
+        
+        for num in nums:
+            if count == 0:
+                candidate = num
+            if num == candidate:
+                count += 1
+            else:
+                count -= 1
+        return candidate
+
+res = Solution()
+nums = [2,2,1,1,1,2,2]
+print(res.majorityElement(nums))
