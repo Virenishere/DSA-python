@@ -797,20 +797,25 @@ def largestElement(nums):
 # Input: nums = [2,2,1,1,1,2,2]
 # Output: 2
 
-class Solution:
-    def majorityElement(self, nums: list[int]) -> int:
-        candidate = None
-        count = 0
+# class Solution:
+#     def majorityElement(self, nums: list[int]) -> int:
+#         candidate = None
+#         count = 0
         
-        for num in nums:
-            if count == 0:
-                candidate = num
-            if num == candidate:
-                count += 1
-            else:
-                count -= 1
-        return candidate
+#         for num in nums:
+#             if count == 0:
+#                 candidate = num
+#             if num == candidate:
+#                 count += 1
+#             else:
+#                 count -= 1
+#         return candidate
 
-res = Solution()
-nums = [2,2,1,1,1,2,2]
-print(res.majorityElement(nums))
+# res = Solution()
+# nums = [2,2,1,1,1,2,2]
+# print(res.majorityElement(nums))
+
+
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        
