@@ -816,14 +816,19 @@ def largestElement(nums):
 # print(res.majorityElement(nums))
 
 
+# class Solution:
+#     def runningSum(self, nums: list[int]) -> list[int]:
+#         total = 0
+#         output =[] 
+#         for i in range(len(nums)):
+#             total += nums[i]
+#             output.append(total)
+#         return output
+# res = Solution()
+# nums = [1,1,1,1,1]
+# print(res.runningSum(nums))
+
 class Solution:
-    def runningSum(self, nums: list[int]) -> list[int]:
-        total = 0
-        output =[] 
-        for i in range(len(nums)):
-            total += nums[i]
-            output.append(total)
-        return output
-res = Solution()
-nums = [1,1,1,1,1]
-print(res.runningSum(nums))
+    def findCenter(self, edges: list[list[int]]) -> int:
+        for edge in edges:
+            print(edge)
